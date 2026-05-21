@@ -1,0 +1,59 @@
+import Button from "../common/Button";
+
+export default function Hero() {
+  return (
+    <section className="py-20">
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span className="bg-yellow-100 text-sm px-4 py-2 rounded-full">
+            West Bengal State Scheme • 2026
+          </span>
+
+          <h1 className="text-6xl font-black text-[#0F2345] leading-tight mt-6">
+            Empowering West Bengal's Youth
+          </h1>
+
+          <p className="text-gray-600 text-lg leading-8 mt-6">
+            YuvaShakti provides ₹3,000 monthly assistance to unemployed
+            graduates and diploma holders.
+          </p>
+
+          <div className="flex gap-4 mt-8">
+            <Button to="/apply">Apply Now</Button>
+
+            <Button to="/track" primary={false}>
+              Track Application
+            </Button>
+          </div>
+
+          <div className="flex gap-14 mt-10">
+            <div>
+              <h2 className="text-4xl font-black text-[#0F2345]">₹3,000</h2>
+
+              <p className="text-gray-500">Monthly</p>
+            </div>
+
+            <div>
+              <h2 className="text-4xl font-black text-[#0F2345]">24</h2>
+
+              <p className="text-gray-500">Months</p>
+            </div>
+
+            <div>
+              <h2 className="text-4xl font-black text-[#0F2345]">5L+</h2>
+
+              <p className="text-gray-500">Beneficiaries</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            className="rounded-3xl shadow-2xl"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
