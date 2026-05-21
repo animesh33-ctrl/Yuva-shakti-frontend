@@ -15,7 +15,6 @@ export default function AuthProvider({ children }) {
     if (token && storedUser) {
       try {
         const parsedUser = JSON.parse(storedUser);
-        console.log("Authenticated user loaded from localStorage:", parsedUser);
         setUser(parsedUser);
       } catch (error) {
         console.error("Failed to parse user data:", error);
