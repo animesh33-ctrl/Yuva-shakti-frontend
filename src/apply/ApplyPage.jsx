@@ -1,9 +1,19 @@
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import Navbar from "../components/layout/Navbar";
 import { ApplicationContext } from "../context/ApplicationContext";
 import DocumentUpload from "./components/DocumentUpload";
 import { documentRequirements, steps } from "./steps";
+import {
+  startApplication,
+  submitApplication,
+  updateBankApplication,
+  updateEducationApplication,
+  updateFinancialApplication,
+  updatePersonalApplication,
+  uploadApplicationDocuments,
+} from "../services/applicationService";
 
 const formatSize = (bytes) => {
   if (bytes < 1024 * 1024) {
@@ -14,14 +24,164 @@ const formatSize = (bytes) => {
 };
 
 export default function ApplyPage() {
-  const { applicationData, updateApplicationData } =
-    useContext(ApplicationContext);
+  const {
+    applicationData,
+    applicationId,
+    setApplicationId,
+    updateApplicationData,
+  } = useContext(ApplicationContext);
+  const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(1);
   const [fieldErrors, setFieldErrors] = useState({});
   const [documentFiles, setDocumentFiles] = useState({});
   const [documentErrors, setDocumentErrors] = useState({});
+  const [isSaving, setIsSaving] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(false);
 
   const activeStep = useMemo(() => steps[currentStep - 1], [currentStep]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const initializeApplication = async () => {
+      if (applicationId) {
+        return;
+      }
+
+      setIsInitializing(true);
+
+      try {
+        const response = await startApplication();
+        const nextApplicationId =
+          response.data?.applicationId || response.data?.id;
+
+        if (!isMounted || !nextApplicationId) {
+          return;
+        }
+
+        setApplicationId(nextApplicationId);
+      } catch (error) {
+        if (isMounted) {
+          toast.error("Unable to initialize application. Please try again.");
+        }
+      } finally {
+        if (isMounted) {
+          setIsInitializing(false);
+        }
+      }
+    };
+
+    initializeApplication();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [applicationId, setApplicationId]);
+
+  const isBusy = isSaving || isInitializing;
+
+  const getStepPayload = () => {
+    switch (activeStep.key) {
+      case "personal":
+        return {
+          fullName: applicationData.fullName,
+          dateOfBirth: applicationData.dateOfBirth,
+          gender: applicationData.gender,
+          aadhaarNumber: applicationData.aadhaarNumber,
+          mobileNumber: applicationData.mobileNumber,
+        };
+      case "education":
+        return {
+          highestQualification: applicationData.highestQualification,
+          institutionName: applicationData.institutionName,
+          passingYear: applicationData.passingYear,
+          percentage: applicationData.percentage,
+        };
+      case "financial":
+        return {
+          annualIncome: applicationData.annualIncome,
+          occupation: applicationData.occupation,
+          employmentStatus: applicationData.employmentStatus,
+          supportNeededFor: applicationData.supportNeededFor,
+        };
+      case "bank":
+        return {
+          accountHolderName: applicationData.accountHolderName,
+          bankName: applicationData.bankName,
+          accountNumber: applicationData.accountNumber,
+          ifscCode: applicationData.ifscCode,
+        };
+      default:
+        return null;
+    }
+  };
+
+  const saveCurrentStep = async () => {
+    const stepPayload = getStepPayload();
+
+    if (activeStep.key === "personal") {
+      return updatePersonalApplication(stepPayload);
+    }
+
+    if (activeStep.key === "education") {
+      return updateEducationApplication(stepPayload);
+    }
+
+    if (activeStep.key === "financial") {
+      return updateFinancialApplication(stepPayload);
+    }
+
+    if (activeStep.key === "bank") {
+      return updateBankApplication(stepPayload);
+    }
+
+    return null;
+  };
+
+  const buildDocumentFormData = () => {
+    const formData = new FormData();
+
+    documentRequirements.forEach((document) => {
+      const file = documentFiles[document.name];
+
+      if (file) {
+        formData.append(document.name, file);
+      }
+    });
+
+    return formData;
+  };
+
+  const handlePrimaryAction = async () => {
+    const isValid = validateCurrentStep();
+
+    if (!isValid) {
+      toast.error("Please complete all required fields before continuing.");
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      if (currentStep === steps.length) {
+        await uploadApplicationDocuments(buildDocumentFormData());
+        await submitApplication();
+        toast.success("Application submitted successfully.");
+        navigate("/dashboard");
+        return;
+      }
+
+      await saveCurrentStep();
+      setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "Unable to save application. Please try again.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const handleFieldChange = (name, value) => {
     updateApplicationData({ [name]: value });
@@ -232,28 +392,15 @@ export default function ApplyPage() {
               </button>
 
               <button
-                onClick={() => {
-                  const isValid = validateCurrentStep();
-
-                  if (!isValid) {
-                    toast.error(
-                      "Please complete all required fields before continuing.",
-                    );
-                    return;
-                  }
-
-                  if (currentStep === steps.length) {
-                    toast.success("Application submitted successfully.");
-                    return;
-                  }
-
-                  setCurrentStep((prev) => Math.min(prev + 1, steps.length));
-                }}
+                onClick={handlePrimaryAction}
+                disabled={isBusy}
                 className="bg-[#0F2345] text-white px-8 py-4 rounded-2xl font-semibold"
               >
-                {currentStep === steps.length
-                  ? "Submit Application"
-                  : "Continue"}
+                {isBusy
+                  ? "Saving..."
+                  : currentStep === steps.length
+                    ? "Submit Application"
+                    : "Continue"}
               </button>
             </div>
           </div>
