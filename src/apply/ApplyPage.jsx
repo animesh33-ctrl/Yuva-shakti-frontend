@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import Navbar from "../components/layout/Navbar";
 import { ApplicationContext } from "../context/ApplicationContext";
+import useAuth from "../hooks/useAuth";
 import DocumentUpload from "./components/DocumentUpload";
 import { documentRequirements, steps } from "./steps";
 import {
@@ -23,13 +24,61 @@ const formatSize = (bytes) => {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 };
 
+const getDisplayName = (user) =>
+  user?.name || user?.fullname || user?.fullName || user?.email || "";
+
+const normalizeApplicationData = (application = {}, displayName = "") => {
+  const personal =
+    application.personal || application.personalInfo || application;
+  const education =
+    application.education || application.educationInfo || application;
+  const financial =
+    application.financial || application.financialInfo || application;
+  const bank = application.bank || application.bankInfo || application;
+
+  return {
+    fullName:
+      personal.fullName ||
+      personal.fullname ||
+      personal.name ||
+      application.fullName ||
+      application.fullname ||
+      application.name ||
+      displayName ||
+      "",
+    dateOfBirth: personal.dateOfBirth || application.dateOfBirth || "",
+    gender: personal.gender || application.gender || "",
+    aadhaarNumber: personal.aadhaarNumber || application.aadhaarNumber || "",
+    mobileNumber: personal.mobileNumber || application.mobileNumber || "",
+    highestQualification:
+      education.highestQualification || application.highestQualification || "",
+    institutionName:
+      education.institutionName || application.institutionName || "",
+    passingYear: education.passingYear || application.passingYear || "",
+    percentage: education.percentage || application.percentage || "",
+    annualIncome: financial.annualIncome || application.annualIncome || "",
+    occupation: financial.occupation || application.occupation || "",
+    employmentStatus:
+      financial.employmentStatus || application.employmentStatus || "",
+    supportNeededFor:
+      financial.supportNeededFor || application.supportNeededFor || "",
+    accountHolderName:
+      bank.accountHolderName || application.accountHolderName || "",
+    bankName: bank.bankName || application.bankName || "",
+    accountNumber: bank.accountNumber || application.accountNumber || "",
+    ifscCode: bank.ifscCode || application.ifscCode || "",
+  };
+};
+
 export default function ApplyPage() {
   const {
     applicationData,
     applicationId,
     setApplicationId,
+    replaceApplicationData,
     updateApplicationData,
   } = useContext(ApplicationContext);
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(1);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -37,6 +86,7 @@ export default function ApplyPage() {
   const [documentErrors, setDocumentErrors] = useState({});
   const [isSaving, setIsSaving] = useState(false);
   const [isInitializing, setIsInitializing] = useState(false);
+  const displayName = useMemo(() => getDisplayName(user), [user]);
 
   const activeStep = useMemo(() => steps[currentStep - 1], [currentStep]);
 
@@ -77,6 +127,14 @@ export default function ApplyPage() {
       isMounted = false;
     };
   }, [applicationId, setApplicationId]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const isBusy = isSaving || isInitializing;
 
@@ -120,19 +178,19 @@ export default function ApplyPage() {
     const stepPayload = getStepPayload();
 
     if (activeStep.key === "personal") {
-      return updatePersonalApplication(stepPayload);
+      return updatePersonalApplication(applicationId, stepPayload);
     }
 
     if (activeStep.key === "education") {
-      return updateEducationApplication(stepPayload);
+      return updateEducationApplication(applicationId, stepPayload);
     }
 
     if (activeStep.key === "financial") {
-      return updateFinancialApplication(stepPayload);
+      return updateFinancialApplication(applicationId, stepPayload);
     }
 
     if (activeStep.key === "bank") {
-      return updateBankApplication(stepPayload);
+      return updateBankApplication(applicationId, stepPayload);
     }
 
     return null;
@@ -218,7 +276,10 @@ export default function ApplyPage() {
     const nextFieldErrors = {};
 
     activeStep.fields.forEach((field) => {
-      const value = applicationData[field.name];
+      const value =
+        field.name === "fullName"
+          ? applicationData[field.name] || displayName
+          : applicationData[field.name];
 
       if (!value || `${value}`.trim() === "") {
         nextFieldErrors[field.name] = `${field.label} is required.`;
@@ -254,10 +315,13 @@ export default function ApplyPage() {
   };
 
   const renderField = (field) => {
-    const value = applicationData[field.name] || "";
+    const value =
+      field.name === "fullName"
+        ? applicationData[field.name] || displayName
+        : applicationData[field.name] || "";
 
     const sharedClasses =
-      "w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:border-[#0F2345] bg-white";
+      "w-full border border-[var(--input-border)] rounded-2xl px-5 py-4 outline-none bg-[var(--input-bg)] text-[var(--input-text)] placeholder:text-[var(--input-placeholder)] focus:border-[var(--nav-active)]";
 
     return (
       <div key={field.name} className={field.span || ""}>
@@ -317,19 +381,19 @@ export default function ApplyPage() {
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-[#F5F7FA] py-14">
+      <div className="min-h-screen bg-[var(--page-bg)] py-14 text-[var(--text-primary)]">
         <div className="max-w-5xl mx-auto px-6">
           <div>
-            <p className="uppercase tracking-widest text-sm text-red-400 font-semibold">
+            <p className="uppercase tracking-widest text-sm text-[var(--semantic-danger)] font-semibold">
               New Application
             </p>
 
-            <h1 className="text-5xl font-black text-[#0F2345] mt-3">
+            <h1 className="text-5xl font-black text-[var(--heading)] mt-3">
               Apply for YuvaShakti
             </h1>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 mt-10 border border-gray-100">
+          <div className="bg-[var(--card-bg)] rounded-3xl p-8 mt-10 border border-[var(--card-border)] shadow-sm">
             <div className="flex items-center justify-between gap-4 overflow-x-auto">
               {steps.map((step, index) => (
                 <div
@@ -339,8 +403,8 @@ export default function ApplyPage() {
                   <div
                     className={`w-12 h-12 rounded-full flex items-center justify-center font-bold ${
                       currentStep >= index + 1
-                        ? "bg-[#0F2345] text-white"
-                        : "bg-gray-200 text-gray-600"
+                        ? "bg-[var(--accent)] text-[var(--accent-text)]"
+                        : "bg-[var(--muted-panel)] text-[var(--text-secondary)]"
                     }`}
                   >
                     {index + 1}
@@ -349,8 +413,8 @@ export default function ApplyPage() {
                   <span
                     className={`font-semibold ${
                       currentStep >= index + 1
-                        ? "text-[#0F2345]"
-                        : "text-gray-400"
+                        ? "text-[var(--heading)]"
+                        : "text-[var(--text-muted)]"
                     }`}
                   >
                     {step.label}
@@ -360,12 +424,14 @@ export default function ApplyPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-10 mt-10 border border-gray-100">
-            <h2 className="text-4xl font-black text-[#0F2345]">
+          <div className="bg-[var(--card-bg)] rounded-3xl p-10 mt-10 border border-[var(--card-border)] shadow-sm">
+            <h2 className="text-4xl font-black text-[var(--heading)]">
               {activeStep.title}
             </h2>
 
-            <p className="text-gray-500 mt-3">{activeStep.subtitle}</p>
+            <p className="text-[var(--text-secondary)] mt-3">
+              {activeStep.subtitle}
+            </p>
 
             {activeStep.documents ? (
               <div className="mt-10">
@@ -386,7 +452,7 @@ export default function ApplyPage() {
               <button
                 onClick={() => setCurrentStep((prev) => Math.max(prev - 1, 1))}
                 disabled={currentStep === 1}
-                className="border border-gray-300 px-8 py-4 rounded-2xl font-semibold text-gray-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="border border-[var(--input-border)] px-8 py-4 rounded-2xl font-semibold text-[var(--text-secondary)] disabled:opacity-50 disabled:cursor-not-allowed bg-[var(--surface-elevated)]"
               >
                 Back
               </button>
@@ -394,7 +460,7 @@ export default function ApplyPage() {
               <button
                 onClick={handlePrimaryAction}
                 disabled={isBusy}
-                className="bg-[#0F2345] text-white px-8 py-4 rounded-2xl font-semibold"
+                className="bg-[var(--accent)] text-[var(--accent-text)] px-8 py-4 rounded-2xl font-semibold"
               >
                 {isBusy
                   ? "Saving..."

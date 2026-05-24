@@ -30,31 +30,31 @@ export default function UserDropdown() {
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="w-11 h-11 rounded-full bg-[#0F2345] text-white font-bold flex items-center justify-center"
+        className="w-11 h-11 rounded-full bg-[var(--nav-active)] text-[var(--nav-active-text)] font-bold flex items-center justify-center"
       >
         {initial}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-3 bg-white border border-gray-200 rounded-2xl shadow-lg w-56 overflow-hidden z-50">
+        <div className="absolute right-0 mt-3 bg-[var(--surface-elevated)] border border-[var(--border)] rounded-2xl shadow-lg w-56 overflow-hidden z-50 text-[var(--nav-text)]">
           <div className="p-4 border-b">
-            <p className="font-bold text-gray-900">{displayName}</p>
+            <p className="font-bold text-[var(--nav-text)]">{displayName}</p>
 
-            <p className="text-sm text-gray-500">{user?.email}</p>
+            <p className="text-sm text-[var(--nav-muted)]">{user?.email}</p>
           </div>
 
           <div className="py-2">
             <Link
               to="/dashboard"
               onClick={() => setOpen(false)}
-              className="w-full flex items-center gap-2 text-left px-5 py-3 hover:bg-gray-50 text-gray-700"
+              className="w-full flex items-center gap-2 text-left px-5 py-3 hover:bg-[var(--nav-hover)] text-[var(--nav-text)]"
             >
               Dashboard
             </Link>
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-2 text-left px-5 py-3 hover:bg-gray-50 text-gray-700"
+              className="w-full flex items-center gap-2 text-left px-5 py-3 hover:bg-[var(--nav-hover)] text-[var(--nav-text)]"
             >
               Logout
             </button>

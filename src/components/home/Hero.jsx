@@ -2,18 +2,18 @@ import Button from "../common/Button";
 
 export default function Hero() {
   return (
-    <section className="py-20">
+    <section className="py-20 text-[var(--text-primary)]">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
         <div>
-          <span className="bg-yellow-100 text-sm px-4 py-2 rounded-full">
+          <span className="bg-[var(--accent-soft)] text-[var(--accent)] text-sm px-4 py-2 rounded-full">
             West Bengal State Scheme • 2026
           </span>
 
-          <h1 className="text-6xl font-black text-[#0F2345] leading-tight mt-6">
+          <h1 className="text-6xl font-black text-[var(--heading)] leading-tight mt-6">
             Empowering West Bengal's Youth
           </h1>
 
-          <p className="text-gray-600 text-lg leading-8 mt-6">
+          <p className="text-[var(--text-secondary)] text-lg leading-8 mt-6">
             YuvaShakti provides ₹3,000 monthly assistance to unemployed
             graduates and diploma holders.
           </p>
@@ -28,21 +28,23 @@ export default function Hero() {
 
           <div className="flex gap-14 mt-10">
             <div>
-              <h2 className="text-4xl font-black text-[#0F2345]">₹3,000</h2>
+              <h2 className="text-4xl font-black text-[var(--heading)]">
+                ₹3,000
+              </h2>
 
-              <p className="text-gray-500">Monthly</p>
+              <p className="text-[var(--text-secondary)]">Monthly</p>
             </div>
 
             <div>
-              <h2 className="text-4xl font-black text-[#0F2345]">24</h2>
+              <h2 className="text-4xl font-black text-[var(--heading)]">24</h2>
 
-              <p className="text-gray-500">Months</p>
+              <p className="text-[var(--text-secondary)]">Months</p>
             </div>
 
             <div>
-              <h2 className="text-4xl font-black text-[#0F2345]">5L+</h2>
+              <h2 className="text-4xl font-black text-[var(--heading)]">5L+</h2>
 
-              <p className="text-gray-500">Beneficiaries</p>
+              <p className="text-[var(--text-secondary)]">Beneficiaries</p>
             </div>
           </div>
         </div>

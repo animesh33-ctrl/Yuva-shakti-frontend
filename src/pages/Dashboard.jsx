@@ -6,17 +6,17 @@ const cards = [
   {
     title: "Applications",
     value: "0",
-    color: "bg-[#0F2345]",
+    color: "bg-[var(--accent)]",
   },
   {
     title: "Documents Uploaded",
     value: "0",
-    color: "bg-red-400",
+    color: "bg-[var(--semantic-danger)]",
   },
   {
     title: "Current Status",
     value: "-",
-    color: "bg-green-400",
+    color: "bg-[var(--semantic-success)]",
   },
 ];
 
@@ -25,18 +25,18 @@ export default function Dashboard() {
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-[#F5F7FA] py-14">
+      <div className="min-h-screen bg-[var(--page-bg)] py-14 text-[var(--text-primary)]">
         <div className="max-w-7xl mx-auto px-6">
           <div>
-            <p className="text-red-400 uppercase tracking-widest text-sm font-semibold">
+            <p className="text-[var(--semantic-danger)] uppercase tracking-widest text-sm font-semibold">
               Welcome Back
             </p>
 
-            <h1 className="text-5xl font-black text-[#0F2345] mt-3">
+            <h1 className="text-5xl font-black text-[var(--heading)] mt-3">
               Hi, Animesh
             </h1>
 
-            <p className="text-gray-500 mt-4 text-lg">
+            <p className="text-[var(--text-secondary)] mt-4 text-lg">
               Manage your YuvaShakti application and track updates.
             </p>
           </div>
@@ -45,35 +45,35 @@ export default function Dashboard() {
             {cards.map((card, i) => (
               <div
                 key={i}
-                className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm"
+                className="bg-[var(--card-bg)] rounded-3xl p-8 border border-[var(--card-border)] shadow-sm"
               >
                 <div className={`w-14 h-14 rounded-2xl ${card.color}`} />
 
-                <p className="uppercase text-sm tracking-widest text-gray-400 mt-6">
+                <p className="uppercase text-sm tracking-widest text-[var(--text-muted)] mt-6">
                   {card.title}
                 </p>
 
-                <h2 className="text-5xl font-black text-[#0F2345] mt-3">
+                <h2 className="text-5xl font-black text-[var(--heading)] mt-3">
                   {card.value}
                 </h2>
               </div>
             ))}
           </div>
 
-          <div className="bg-white rounded-3xl p-10 mt-10 border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="bg-[var(--card-bg)] rounded-3xl p-10 mt-10 border border-[var(--card-border)] flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <h2 className="text-3xl font-black text-[#0F2345]">
+              <h2 className="text-3xl font-black text-[var(--heading)]">
                 No application yet
               </h2>
 
-              <p className="text-gray-500 mt-3">
+              <p className="text-[var(--text-secondary)] mt-3">
                 Start your YuvaShakti application in minutes.
               </p>
             </div>
 
             <Link
               to="/apply"
-              className="bg-[#0F2345] text-white px-8 py-4 rounded-2xl font-semibold inline-flex items-center justify-center"
+              className="bg-[var(--accent)] text-[var(--accent-text)] px-8 py-4 rounded-2xl font-semibold inline-flex items-center justify-center"
             >
               Start Application
             </Link>

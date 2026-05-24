@@ -1,4 +1,8 @@
+import { useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { MoonStar, SunMedium } from "lucide-react";
+
+import { ApplicationContext } from "../../context/ApplicationContext";
 import BackButton from "../common/BackButton";
 import UserDropdown from "./UserDropdown";
 
@@ -6,16 +10,17 @@ export default function Navbar() {
   const location = useLocation();
   const token = localStorage.getItem("token");
   const isLoggedIn = !!token;
+  const { resolvedTheme, toggleTheme } = useContext(ApplicationContext);
 
   const navLinkClass = (path) =>
     `px-4 py-2 rounded-xl font-medium transition-colors ${
       location.pathname === path
-        ? "bg-[#0F2345] text-white shadow-sm"
-        : "text-gray-700 hover:bg-gray-100"
+        ? "bg-[var(--nav-active)] text-[var(--nav-active-text)] shadow-sm"
+        : "text-[var(--nav-text)] hover:bg-[var(--nav-hover)]"
     }`;
 
   return (
-    <nav className="w-full bg-white border-b border-gray-200">
+    <nav className="w-full bg-[var(--surface)] border-b border-[var(--border)] text-[var(--nav-text)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-6">
           {!isLoggedIn && <BackButton />}
@@ -24,15 +29,32 @@ export default function Navbar() {
             {/* <div className="w-10 h-10 rounded-xl bg-[#0F2345]" /> */}
 
             <div>
-              <h1 className="font-black text-xl text-[#0F2345]">YuvaShakti</h1>
+              <h1 className="font-black text-xl text-[var(--nav-text)]">
+                YuvaShakti
+              </h1>
 
-              <p className="text-xs text-gray-500">GOVT. OF WEST BENGAL</p>
+              <p className="text-xs text-[var(--nav-muted)]">
+                GOVT. OF WEST BENGAL
+              </p>
             </div>
           </Link>
         </div>
 
         {isLoggedIn ? (
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-11 h-11 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--nav-text)] flex items-center justify-center transition-colors hover:bg-[var(--nav-hover)]"
+              aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
+            >
+              {resolvedTheme === "dark" ? (
+                <SunMedium className="w-5 h-5" />
+              ) : (
+                <MoonStar className="w-5 h-5" />
+              )}
+            </button>
+
             <Link to="/dashboard" className={navLinkClass("/dashboard")}>
               Dashboard
             </Link>
@@ -49,13 +71,29 @@ export default function Navbar() {
           </div>
         ) : (
           <div className="flex items-center gap-4">
-            <Link to="/login" className="text-sm font-medium text-gray-700">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-11 h-11 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--nav-text)] flex items-center justify-center transition-colors hover:bg-[var(--nav-hover)]"
+              aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
+            >
+              {resolvedTheme === "dark" ? (
+                <SunMedium className="w-5 h-5" />
+              ) : (
+                <MoonStar className="w-5 h-5" />
+              )}
+            </button>
+
+            <Link
+              to="/login"
+              className="text-sm font-medium text-[var(--nav-text)]"
+            >
               Login
             </Link>
 
             <Link
               to="/signup"
-              className="bg-[#0F2345] text-white px-5 py-2 rounded-xl"
+              className="bg-[var(--nav-active)] text-[var(--nav-active-text)] px-5 py-2 rounded-xl"
             >
               Sign Up
             </Link>

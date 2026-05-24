@@ -12,7 +12,7 @@ export default function BackButton() {
   return (
     <button
       onClick={() => navigate(-1)}
-      className="flex items-center gap-2 text-gray-700 hover:text-[#0F2345] transition-colors font-medium"
+      className="flex items-center gap-2 text-[var(--nav-text)] hover:text-[var(--nav-active)] transition-colors font-medium"
       aria-label="Go back to previous page"
     >
       <svg

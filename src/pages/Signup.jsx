@@ -45,12 +45,12 @@ export default function Signup() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen flex">
-        <div className="flex-1 flex items-center justify-center bg-white">
+      <div className="min-h-screen flex bg-[var(--page-bg)] text-[var(--text-primary)]">
+        <div className="flex-1 flex items-center justify-center bg-[var(--surface)]">
           <div className="w-full max-w-md">
             <Link
               to="/login"
-              className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-[#0F2345] transition-colors"
+              className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--nav-active)] transition-colors"
             >
               <svg
                 className="w-4 h-4"
@@ -68,7 +68,7 @@ export default function Signup() {
               Back to login
             </Link>
 
-            <h2 className="text-5xl font-black text-[#0F2345]">
+            <h2 className="text-5xl font-black text-[var(--heading)]">
               Join YuvaShakti
             </h2>
 
@@ -77,7 +77,7 @@ export default function Signup() {
                 {...register("fullname")}
                 type="text"
                 placeholder="Full Name"
-                className="w-full border border-gray-300 rounded-xl px-4 py-4 outline-none"
+                className="w-full border border-[var(--input-border)] rounded-xl px-4 py-4 outline-none bg-[var(--input-bg)] text-[var(--input-text)] placeholder:text-[var(--input-placeholder)] focus:border-[var(--nav-active)]"
               />
               <p className="text-sm text-red-600 -mt-3">
                 {errors.fullname?.message}
@@ -87,7 +87,7 @@ export default function Signup() {
                 {...register("email")}
                 type="email"
                 placeholder="Email"
-                className="w-full border border-gray-300 rounded-xl px-4 py-4 outline-none"
+                className="w-full border border-[var(--input-border)] rounded-xl px-4 py-4 outline-none bg-[var(--input-bg)] text-[var(--input-text)] placeholder:text-[var(--input-placeholder)] focus:border-[var(--nav-active)]"
               />
               <p className="text-sm text-red-600 -mt-3">
                 {errors.email?.message}
@@ -97,7 +97,7 @@ export default function Signup() {
                 {...register("password")}
                 type="password"
                 placeholder="Password"
-                className="w-full border border-gray-300 rounded-xl px-4 py-4 outline-none"
+                className="w-full border border-[var(--input-border)] rounded-xl px-4 py-4 outline-none bg-[var(--input-bg)] text-[var(--input-text)] placeholder:text-[var(--input-placeholder)] focus:border-[var(--nav-active)]"
               />
               <p className="text-sm text-red-600 -mt-3">
                 {errors.password?.message}
@@ -106,7 +106,7 @@ export default function Signup() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#0F2345] text-white py-4 rounded-xl font-semibold disabled:opacity-70"
+                className="w-full bg-[var(--accent)] text-[var(--accent-text)] py-4 rounded-xl font-semibold disabled:opacity-70"
               >
                 {loading ? "Creating Account..." : "Create Account"}
               </button>
@@ -114,7 +114,7 @@ export default function Signup() {
           </div>
         </div>
 
-        <div className="hidden lg:flex w-1/2 bg-[#0F2345] text-white p-20 items-center">
+        <div className="hidden lg:flex w-1/2 bg-[var(--auth-panel-bg)] text-[var(--auth-panel-text)] p-20 items-center">
           <div>
             <h1 className="text-6xl font-black leading-tight">
               Your Future Starts Here

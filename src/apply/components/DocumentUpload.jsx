@@ -17,7 +17,7 @@ export default function DocumentUpload({
         return (
           <div
             key={document.name}
-            className="border-2 border-dashed border-gray-300 rounded-3xl p-6 md:p-8"
+            className="border-2 border-dashed border-[var(--border)] rounded-3xl p-6 md:p-8 bg-[var(--card-bg)]"
           >
             <input
               id={inputId}
@@ -38,11 +38,11 @@ export default function DocumentUpload({
             <label htmlFor={inputId} className="cursor-pointer block">
               <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <div className="text-xl font-bold text-[#0F2345]">
+                  <div className="text-xl font-bold text-[var(--heading)]">
                     {document.label}
                   </div>
 
-                  <p className="text-gray-500 mt-2">
+                  <p className="text-[var(--text-secondary)] mt-2">
                     PDF, JPG, PNG allowed. Maximum size:{" "}
                     {document.maxSizeBytes / 1024 < 1024
                       ? `${document.maxSizeBytes / 1024} KB`

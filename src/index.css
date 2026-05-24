@@ -1,8 +1,94 @@
 @import "tailwindcss";
 
+:root {
+  --surface: #f5f7fa;
+  --surface-elevated: #ffffff;
+  --border: #dbe3ee;
+  --page-bg: #f5f7fa;
+  --heading: #0f2345;
+  --text-primary: #334155;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-text: #0f172a;
+  --input-placeholder: #94a3b8;
+  --auth-panel-bg: #0f2345;
+  --auth-panel-text: #ffffff;
+  --auth-panel-muted: rgba(255, 255, 255, 0.8);
+  --section-alt: #f8fafc;
+  --muted-panel: #f8fafc;
+  --semantic-danger: #ef4444;
+  --semantic-success: #22c55e;
+  --semantic-warning: #f59e0b;
+  --accent: #0f2345;
+  --accent-soft: rgba(15, 35, 69, 0.1);
+  --accent-text: #ffffff;
+  --footer-bg: #0f2345;
+  --footer-text: #ffffff;
+  --nav-text: #0f2345;
+  --nav-muted: #5f6f88;
+  --nav-hover: rgba(15, 35, 69, 0.08);
+  --nav-active: #0f2345;
+  --nav-active-text: #ffffff;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --surface: #0b1220;
+  --surface-elevated: #111a2d;
+  --border: #243149;
+  --page-bg: #0b1220;
+  --heading: #e5eefb;
+  --text-primary: #cbd5e1;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --card-bg: #111a2d;
+  --card-border: #243149;
+  --input-bg: #111a2d;
+  --input-border: #334155;
+  --input-text: #e5eefb;
+  --input-placeholder: #64748b;
+  --auth-panel-bg: #111a2d;
+  --auth-panel-text: #e5eefb;
+  --auth-panel-muted: rgba(229, 238, 251, 0.8);
+  --section-alt: #0f1728;
+  --muted-panel: #0f1728;
+  --semantic-danger: #fb7185;
+  --semantic-success: #4ade80;
+  --semantic-warning: #fbbf24;
+  --accent: #d9e6fb;
+  --accent-soft: rgba(217, 230, 251, 0.1);
+  --accent-text: #0b1220;
+  --footer-bg: #111a2d;
+  --footer-text: #e5eefb;
+  --nav-text: #e5eefb;
+  --nav-muted: #aebad0;
+  --nav-hover: rgba(229, 238, 251, 0.1);
+  --nav-active: #d9e6fb;
+  --nav-active-text: #0b1220;
+  color-scheme: dark;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
-  background: #f5f7fa;
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+input,
+select,
+textarea {
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--input-placeholder);
 }
 
 button,

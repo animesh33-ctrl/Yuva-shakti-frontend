@@ -9,8 +9,8 @@ export default function Button({
   const baseClassName = `px-6 py-3 rounded-xl font-semibold transition-all duration-300 inline-flex items-center justify-center
       ${
         primary
-          ? "bg-[#0F2345] text-white hover:opacity-90"
-          : "border border-gray-300 bg-white"
+          ? "bg-[var(--accent)] text-[var(--accent-text)] hover:opacity-90"
+          : "border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--nav-hover)]"
       }
       ${className}`;
 

@@ -5,23 +5,44 @@ export const startApplication = async () => {
   return response.data;
 };
 
-export const updatePersonalApplication = async (data) => {
-  const response = await api.put("/apply/personal", data);
+const buildApplicationPath = (applicationId, stepPath) => {
+  if (applicationId) {
+    return `/apply/${applicationId}${stepPath}`;
+  }
+
+  return `/apply${stepPath}`;
+};
+
+export const updatePersonalApplication = async (applicationId, data) => {
+  const response = await api.put(
+    buildApplicationPath(applicationId, "/personal"),
+    data,
+  );
   return response.data;
 };
 
-export const updateEducationApplication = async (data) => {
-  const response = await api.put("/apply/education", data);
+export const updateEducationApplication = async (applicationId, data) => {
+  const response = await api.put(
+    buildApplicationPath(applicationId, "/education"),
+    data,
+  );
   return response.data;
 };
 
-export const updateFinancialApplication = async (data) => {
-  const response = await api.put("/apply/financial", data);
+export const updateFinancialApplication = async (applicationId, data) => {
+  const response = await api.put(
+    buildApplicationPath(applicationId, "/financial"),
+    data,
+  );
   return response.data;
 };
 
-export const updateBankApplication = async (data) => {
-  const response = await api.put("/apply/bank", data);
+
+export const updateBankApplication = async (applicationId, data) => {
+  const response = await api.put(
+    buildApplicationPath(applicationId, "/bank"),
+    data,
+  );
   return response.data;
 };
 
@@ -37,10 +58,5 @@ export const uploadApplicationDocuments = async (formData) => {
 
 export const submitApplication = async () => {
   const response = await api.post("/apply/submit");
-  return response.data;
-};
-
-export const getMyApplication = async () => {
-  const response = await api.get("/apply/me");
   return response.data;
 };
